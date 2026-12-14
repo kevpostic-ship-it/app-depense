@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7f3" />
+  <meta name="description" content="Pilotez vos dépenses, suivez votre budget et trouvez des pistes pour économiser." />
+  <title>Clair — votre budget au quotidien</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="scanner.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Clair, accueil"><span class="brand-mark">c.</span><span>clair<span class="brand-dot">.</span></span></a>
+      <div class="side-label">ESPACE PERSONNEL</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Vue d’ensemble</button>
+        <button class="nav-link" data-view="transactions"><span class="nav-icon">↕</span>Transactions</button>
+        <button class="nav-link" data-view="budgets"><span class="nav-icon">◷</span>Budgets</button>
+        <button class="nav-link" data-view="savings"><span class="nav-icon">✳</span>Économies</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy"><span class="privacy-icon">◉</span><div><strong>Vos données restent à vous.</strong><p>Enregistrées uniquement sur cet appareil.</p></div></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Mon espace</strong><small>Budget personnel</small></div><button class="dots" aria-label="Options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">c.</span><span>clair<span class="brand-dot">.</span></span></div>
+        <div class="month-control"><button id="prevMonth" class="month-arrow" aria-label="Mois précédent">‹</button><span id="monthLabel"></span><button id="nextMonth" class="month-arrow" aria-label="Mois suivant">›</button></div>
+        <button class="add-button" id="addExpense"><span>＋</span><span class="add-label">Ajouter une dépense</span></button>
+      </header>
+
+      <div class="page-heading"><div><div class="eyebrow" id="dateEyebrow"></div><h1 id="greeting">Votre argent, en clair.</h1><p class="heading-sub">Chaque petit choix compte. Voici où vous en êtes.</p></div><button class="mobile-add" id="mobileAdd" aria-label="Ajouter une dépense">＋</button></div>
+
+      <section class="summary-grid" aria-label="Résumé du mois">
+        <article class="card summary-card spent-card"><div class="card-top"><span class="card-label">DÉPENSES DU MOIS</span><span class="card-icon mint">↗</span></div><div class="summary-value" id="totalSpent">0 €</div><div class="summary-foot"><span class="trend-pill" id="spentTrend">—</span><span class="muted">vs. mois précédent</span></div><div class="mini-chart" id="spendSparkline" aria-hidden="true"></div></article>
+        <article class="card summary-card salary-card"><div class="card-top"><span class="card-label">SALAIRE NET</span><span class="card-icon mint">＋</span></div><div class="summary-value" id="salaryValue">—</div><div class="daily-note"><span class="daily-dot"></span><span id="salaryCaption">À renseigner dans les budgets</span></div></article>
+        <article class="card summary-card remaining-card"><div class="card-top"><span class="card-label">BUDGET RESTANT</span><span class="card-icon lavender">◌</span></div><div class="summary-value" id="remaining">0 €</div><div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div><div class="summary-foot"><span class="muted" id="budgetCaption">sur votre budget mensuel</span><span class="progress-percent" id="budgetPercent">0 %</span></div></article>
+        <article class="card summary-card daily-card"><div class="card-top"><span class="card-label">RYTHME QUOTIDIEN</span><span class="card-icon peach">⌁</span></div><div class="summary-value" id="dailyAverage">0 €<small> / jour</small></div><div class="daily-note"><span class="daily-dot"></span><span id="dailyCaption">Votre moyenne journalière</span></div><div class="week-bars" id="weekBars" aria-label="Dépenses des sept derniers jours"></div></article>
+      </section>
+
+      <section class="insight-banner" id="insightBanner"><div class="insight-icon">✳</div><div class="insight-copy"><strong id="insightTitle">Un petit pas, chaque jour.</strong><span id="insightText">Enregistrez vos dépenses pour recevoir des conseils personnalisés.</span></div><button class="insight-action" data-view="savings">Voir mes pistes <span>→</span></button></section>
+
+      <div class="content-grid">
+      <section class="card categories-card"><div class="section-heading"><div><div class="section-kicker">VOTRE MOIS</div><h2>Où part votre argent ?</h2></div><button class="text-button" id="editBudgets">Modifier les enveloppes <span>✎</span></button></div><div id="categoryList" class="category-list"></div></section>
+        <section class="card transactions-card"><div class="section-heading"><div><div class="section-kicker" id="historyKicker">DERNIÈRES ACTIVITÉS</div><h2 id="historyTitle">Transactions récentes</h2></div><button class="icon-more" id="transactionMore" aria-label="Voir toutes les transactions">···</button></div><div class="history-tools" id="historyTools" hidden><input id="historySearch" type="search" placeholder="Rechercher une dépense…" aria-label="Rechercher dans l’historique"><select id="historyCategory" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select><button id="exportCsv" class="secondary-button export-button" type="button">Exporter CSV</button></div><div id="recentTransactions" class="recent-list"></div><button class="all-transactions" data-view="transactions">Toutes les transactions <span>→</span></button></section>
+      </div>
+
+      <section class="card lower-card"><div class="lower-title"><div class="lower-art">✿</div><div><div class="section-kicker">VOTRE PETIT DÉFI</div><h2 id="challengeTitle">Cette semaine, on observe.</h2><p id="challengeText">Notez vos achats du quotidien et repérez celui que vous pourriez espacer.</p></div></div><div class="challenge-progress"><div class="challenge-track"><span id="challengeFill"></span></div><span id="challengeCount">0 / 5 jours</span></div><button class="text-button challenge-link" data-view="savings">Mes pistes d’économies <span>→</span></button></section>
+      <footer>Fait pour vous aider à voir plus clair. <span>Vos finances restent privées.</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile"><button class="active" data-view="overview"><span>◫</span>Accueil</button><button data-view="transactions"><span>↕</span>Activité</button><button data-view="budgets"><span>◷</span>Budgets</button><button data-view="savings"><span>✳</span>Économies</button></nav>
+
+  <dialog id="expenseDialog" class="expense-dialog"><form id="expenseForm"><div class="dialog-head"><div><div class="section-kicker">NOUVELLE TRANSACTION</div><h2>Ajouter une dépense</h2></div><button type="button" class="close-dialog" aria-label="Fermer">×</button></div><button type="button" id="openScanner" class="scan-entry">▧ <span>Scanner un ticket ou une facture</span><b>→</b></button><label class="field-label" for="expenseName">Pour quoi ?</label><input id="expenseName" name="name" class="text-input" placeholder="Ex. Courses du marché" maxlength="60" required /><div class="form-row"><div class="field-group"><label class="field-label" for="expenseAmount">Montant</label><div class="amount-input"><input id="expenseAmount" name="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0,00" required /><span>€</span></div></div><div class="field-group"><label class="field-label" for="expenseCategory">Catégorie</label><select id="expenseCategory" name="category" class="text-input"></select></div></div><div class="form-row"><div class="field-group"><label class="field-label" for="expenseDate">Date</label><input id="expenseDate" name="date" type="date" class="text-input" required /></div><div class="field-group"><label class="field-label" for="expenseNote">Note <span class="optional">(facultatif)</span></label><input id="expenseNote" name="note" class="text-input" placeholder="Un détail à garder ?" maxlength="100" /></div></div><label class="recurring-option"><input type="checkbox" name="recurring" id="expenseRecurring"><span><strong>Répéter chaque mois</strong><small>Ajoute automatiquement cette dépense aux prochains mois.</small></span></label><button class="submit-button" type="submit">Enregistrer la dépense <span>→</span></button><p class="dialog-private">Enregistré uniquement sur cet appareil.</p></form></dialog>
+  <dialog id="budgetDialog" class="expense-dialog"><form id="budgetForm"><div class="dialog-head"><div><div class="section-kicker">VOTRE PLAN MENSUEL</div><h2>Personnaliser les budgets</h2></div><button type="button" class="close-budget close-dialog" aria-label="Fermer">×</button></div><label class="field-label" for="salaryInput">Salaire net mensuel (€)</label><input id="salaryInput" class="text-input" type="number" min="0" step="0.01" placeholder="Ex. 2 000" required><label class="field-label" for="monthlyBudgetInput">Budget de dépenses mensuel (€)</label><input id="monthlyBudgetInput" class="text-input" type="number" min="1" step="1" required><div id="budgetFields" class="budget-fields"></div><button class="submit-button" type="submit">Enregistrer les budgets <span>→</span></button><p class="dialog-private">Salaire et budgets enregistrés sur cet appareil.</p></form></dialog>
+  <dialog id="scannerDialog" class="expense-dialog scanner-dialog"><div class="scanner-content"><div class="dialog-head"><div><div class="section-kicker">SCAN DU JUSTIFICATIF</div><h2>Photographier un ticket</h2></div><button type="button" class="close-scanner close-dialog" aria-label="Fermer">×</button></div><p class="scanner-help">Prenez une photo nette ou choisissez une image. Clair repérera le montant et la date pour préremplir la dépense.</p><div class="camera-stage"><video id="cameraVideo" autoplay playsinline hidden></video><img id="scanPreview" alt="Aperçu du ticket" hidden><div id="cameraPlaceholder" class="camera-placeholder"><span>▧</span><strong>Votre ticket apparaîtra ici</strong><small>Image traitée sur votre appareil</small></div></div><div class="scanner-actions"><button type="button" id="startCamera" class="secondary-button">◎ Ouvrir la caméra</button><button type="button" id="capturePhoto" class="secondary-button" hidden>Prendre la photo</button><label class="secondary-button file-button">Choisir une image<input id="receiptFile" type="file" accept="image/*" capture="environment"></label></div><div id="scanStatus" class="scan-status" aria-live="polite"></div><button type="button" id="readReceipt" class="submit-button" disabled>Lire le ticket <span>→</span></button><p class="dialog-private">La reconnaissance dépend de la qualité de l’image. Vérifiez les informations avant l’enregistrement.</p></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
